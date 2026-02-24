@@ -9,10 +9,9 @@ class TodoController extends Controller
 {
         public function index()
     {
-        $todo = new Todo();
-        $todos = $todo->all();
-        // dd($todos);
-        return view('todo.index',['todos' => $todos]);
+        $todos = $this->todo->all();
+
+        return view('todo.index', ['todos' => $todos]);
     }
         public function create()
     {
@@ -22,21 +21,21 @@ class TodoController extends Controller
         public function store(Request $request)
     {
         $inputs = $request->all();
-        dd($inputs);
-        // 1. todosテーブルの1レコードを表すTodoクラスをインスタンス化
-        $todo = new Todo(); 
-        // 2. Todoインスタンスのカラム名のプロパティに保存したい値を代入
-        $todo->fill($inputs);
-        // 3. Todoインスタンスの`->save()`を実行してオブジェクトの状態をDBに保存するINSERT文を実行
-        $todo->save();
+        // $todo = new Todo(); 
+        // $todo->fill($inputs);
+        // $todo->save();
+        $this->todo->fill($inputs); // 変更
+        $this->todo->save(); // 変更
         return redirect()->route('todo.index');
     }
         public function show($id)
     {
-        $model = new Todo();
-        $todo = $model->find($id);
-        
+        $todo = $this->todo->find($id);
         return view('todo.show', ['todo' => $todo]);
-        // dd($id);
+    }
+    private $todo;
+        public function __construct(Todo $todo)
+    {
+         $this->todo = $todo;
     }
 }

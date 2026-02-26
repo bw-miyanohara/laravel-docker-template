@@ -52,10 +52,19 @@ class TodoController extends Controller
     {
         // TODO: リクエストされた値を取得
         $inputs = $request->all();
-        // dd($inputs);
+        dd($inputs);
         $todo = $this->todo->find($id);
         $todo->fill($inputs)->save();
 
         return redirect()->route('todo.show', $todo->id);
+    }
+        public function delete($id)
+    {
+        // dd('削除のルート実行！');
+        // dd($id);
+        $todo = $this->todo->find($id);
+        // dd($todo);
+        $todo->delete();
+        return redirect()->route('todo.index');
     }
 }

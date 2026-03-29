@@ -55,4 +55,5 @@ composer.jsonはcomposer installを実行した際に、記述されたパッケ
 composer.lockファイルがある状態でcomposer installを実行すると.lockのほうを参照してインストールを行う
 
 ### composerでインストールしたパッケージ（ライブラリ）はどのディレクトリに格納されるのか
+vendor/
 vendorディレクトリ
